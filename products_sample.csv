@@ -1,0 +1,4 @@
+sku,name,type,status,featured,regular_price,sale_price,description,short_description,categories,tags,images,manage_stock,stock_quantity,stock_status,weight,length,width,height,tax_status,virtual,downloadable,attr_Color,attr_Size,meta_custom_field
+SKU-001,Blue Widget,simple,publish,0,19.99,,A high-quality blue widget perfect for everyday use.,Blue widget — durable and lightweight.,Widgets|Sale,new|featured,https://example.com/img/blue-widget.jpg,1,100,instock,0.5,10,5,3,taxable,0,0,Blue,M|L|XL,some_value
+SKU-002,Red Gadget,simple,publish,1,49.99,39.99,Premium red gadget with advanced features.,The best red gadget on the market.,Gadgets,sale,https://example.com/img/red-gadget.jpg|https://example.com/img/red-gadget-2.jpg,1,25,instock,1.2,15,8,6,taxable,0,0,Red,,
+SKU-003,Digital Download,simple,publish,0,9.99,,Instant digital download — PDF guide.,PDF guide download.,Downloads,,https://example.com/img/download.jpg,0,,instock,,,,,taxable,1,1,,,

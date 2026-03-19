@@ -1,0 +1,116 @@
+# ─────────────────────────────────────────────────────────────
+# WooCommerce Product Uploader – config.yaml
+# ─────────────────────────────────────────────────────────────
+
+# ── Store credentials ────────────────────────────────────────
+store_url:       "https://your-store.com"
+consumer_key:    "ck_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+consumer_secret: "cs_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+# ── CSV settings ─────────────────────────────────────────────
+csv_file:      "products.csv"
+csv_delimiter: ","
+csv_encoding:  "utf-8"
+
+# ── Upload mode ──────────────────────────────────────────────
+# create            → always create new products
+# update            → update only (skip if not found)
+# create_or_update  → create if not found, update if found
+mode:     "create_or_update"
+match_by: "sku"   # sku | id | slug
+
+# ── Batch API ────────────────────────────────────────────────
+use_batch_api:           true
+batch_size:              10     # 1–100
+pause_between_batches:   1.0   # seconds
+
+# ── Error handling ───────────────────────────────────────────
+on_error:    "skip"   # skip | abort
+max_retries: 3
+retry_delay: 2.0
+
+# ── Dry run ──────────────────────────────────────────────────
+dry_run: false
+
+# ── Logging ──────────────────────────────────────────────────
+log_level:   "INFO"   # DEBUG | INFO | WARNING | ERROR
+log_file:    ""       # empty = stdout only
+results_file: "upload_results.csv"
+
+# ── List separator (categories, tags, images columns) ────────
+list_separator: "|"
+
+# ── Category / tag format ────────────────────────────────────
+# name → send {name: "Electronics"} — WC creates if missing
+# id   → send {id: 42}
+category_format: "name"
+tag_format:      "name"
+
+# ── Attribute columns ────────────────────────────────────────
+# CSV columns named  attr_Color, attr_Size  → WC attributes list
+attribute_column_prefix: "attr_"
+attribute_visible:        true
+attribute_variation:      false
+
+# ── Meta data columns ────────────────────────────────────────
+# CSV columns named  meta_custom_field  → WC meta_data list
+meta_column_prefix: "meta_"
+
+# ── Boolean string values ────────────────────────────────────
+bool_true_values:  ["1", "true", "yes", "y", "on"]
+bool_false_values: ["0", "false", "no", "n", "off"]
+bool_fields:
+  - featured
+  - manage_stock
+  - reviews_allowed
+  - virtual
+  - downloadable
+
+# ── Price strip characters ───────────────────────────────────
+price_strip_chars: "$€£¥,"
+
+# ─────────────────────────────────────────────────────────────
+# Field map: CSV column name → WooCommerce field
+#
+# dot notation for nested fields:  dimensions.length
+# set to null / "" to ignore a column
+# ─────────────────────────────────────────────────────────────
+field_map:
+  id:                   "id"
+  sku:                  "sku"
+  name:                 "name"
+  slug:                 "slug"
+  type:                 "type"
+  status:               "status"
+  featured:             "featured"
+  catalog_visibility:   "catalog_visibility"
+  description:          "description"
+  short_description:    "short_description"
+  regular_price:        "regular_price"
+  sale_price:           "sale_price"
+  manage_stock:         "manage_stock"
+  stock_quantity:       "stock_quantity"
+  stock_status:         "stock_status"
+  backorders:           "backorders"
+  weight:               "weight"
+  length:               "dimensions.length"
+  width:                "dimensions.width"
+  height:               "dimensions.height"
+  categories:           "categories"
+  tags:                 "tags"
+  images:               "images"
+  tax_status:           "tax_status"
+  tax_class:            "tax_class"
+  shipping_class:       "shipping_class"
+  external_url:         "external_url"
+  button_text:          "button_text"
+  upsell_ids:           "upsell_ids"
+  cross_sell_ids:       "cross_sell_ids"
+  parent_id:            "parent_id"
+  reviews_allowed:      "reviews_allowed"
+  purchase_note:        "purchase_note"
+  menu_order:           "menu_order"
+  virtual:              "virtual"
+  downloadable:         "downloadable"
+  # Add custom column mappings below:
+  # my_custom_col:      "sku"
